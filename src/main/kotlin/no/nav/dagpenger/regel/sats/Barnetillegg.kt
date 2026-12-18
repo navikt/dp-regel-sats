@@ -15,11 +15,7 @@ object Barnetillegg {
             put(LocalDate.of(2024, 1, 1), BigDecimal(36))
             put(LocalDate.of(2025, 1, 1), BigDecimal(37))
             put(LocalDate.of(2026, 1, 1), BigDecimal(38))
-            if (System.getenv("NAIS_CLUSTER_NAME") == "dev-gcp") {
-                val at = LocalDate.of(2026, 12, 11)
-                logger.info { "Barnetillegg er 39 kr fra og med $at (i DEV)" }
-                put(at, BigDecimal(39))
-            }
+            put(LocalDate.of(2027, 1, 1), BigDecimal(39))
         }
 
     fun forDato(regelverksdato: LocalDate) = satser.get(regelverksdato)
