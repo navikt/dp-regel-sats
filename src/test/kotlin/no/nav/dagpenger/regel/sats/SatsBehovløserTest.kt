@@ -49,7 +49,7 @@ class SatsBehovløserTest {
         testrapid.sendTestMessage(testMessage)
 
         val resultatPacket = testrapid.inspektør.message(0)
-        resultatPacket[SATS_RESULTAT][GRUNNLAG_BEREGNINGSREGEL].asText() shouldBe KORONA_LAERLING.name
+        resultatPacket[SATS_RESULTAT][GRUNNLAG_BEREGNINGSREGEL].asString() shouldBe KORONA_LAERLING.name
     }
 
     @Test
@@ -69,7 +69,7 @@ class SatsBehovløserTest {
         testrapid.sendTestMessage(testMessage)
 
         val resultatPacket = testrapid.inspektør.message(0)
-        resultatPacket[SATS_RESULTAT][GRUNNLAG_BEREGNINGSREGEL].asText() shouldNotBe KORONA_LAERLING.name
+        resultatPacket[SATS_RESULTAT][GRUNNLAG_BEREGNINGSREGEL].asString() shouldNotBe KORONA_LAERLING.name
     }
 
     @Test
@@ -90,7 +90,7 @@ class SatsBehovløserTest {
         testrapid.sendTestMessage(testMessage)
 
         val resultatPacket = testrapid.inspektør.message(0)
-        resultatPacket[SATS_RESULTAT][GRUNNLAG_BEREGNINGSREGEL].asText() shouldBe KORONA.name
+        resultatPacket[SATS_RESULTAT][GRUNNLAG_BEREGNINGSREGEL].asString() shouldBe KORONA.name
         println(resultatPacket)
     }
 
@@ -154,7 +154,7 @@ class SatsBehovløserTest {
         testrapid.sendTestMessage(testMessage)
 
         val resultatPacket = testrapid.inspektør.message(0)
-        resultatPacket[SATS_RESULTAT][GRUNNLAG_BEREGNINGSREGEL].asText() shouldBe KORONA.name
+        resultatPacket[SATS_RESULTAT][GRUNNLAG_BEREGNINGSREGEL].asString() shouldBe KORONA.name
         resultatPacket[SATS_RESULTAT][DAGSATS].asInt() shouldBe 943
     }
 
@@ -180,7 +180,7 @@ class SatsBehovløserTest {
         testrapid.sendTestMessage(testMessage)
 
         val resultatPacket = testrapid.inspektør.message(0)
-        resultatPacket[SATS_RESULTAT][GRUNNLAG_BEREGNINGSREGEL].asText() shouldBe KORONA.name
+        resultatPacket[SATS_RESULTAT][GRUNNLAG_BEREGNINGSREGEL].asString() shouldBe KORONA.name
         resultatPacket[SATS_RESULTAT][DAGSATS].asInt() shouldBe 943
     }
 
@@ -205,7 +205,7 @@ class SatsBehovløserTest {
         testrapid.sendTestMessage(testMessage)
 
         val resultatPacket = testrapid.inspektør.message(0)
-        resultatPacket[SATS_RESULTAT][GRUNNLAG_BEREGNINGSREGEL].asText() shouldBe KORONA.name
+        resultatPacket[SATS_RESULTAT][GRUNNLAG_BEREGNINGSREGEL].asString() shouldBe KORONA.name
         resultatPacket[SATS_RESULTAT][DAGSATS].asInt() shouldBe 939
     }
 

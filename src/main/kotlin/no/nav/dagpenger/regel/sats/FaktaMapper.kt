@@ -11,9 +11,9 @@ import tools.jackson.databind.JsonNode
 import java.math.BigDecimal
 
 object FaktaMapper {
-    fun JsonMessage.avkortetGrunnlag(): BigDecimal = this[GRUNNLAG_RESULTAT][AVKORTET_GRUNNLAG].asText().toBigDecimal()
+    fun JsonMessage.avkortetGrunnlag(): BigDecimal = this[GRUNNLAG_RESULTAT][AVKORTET_GRUNNLAG].asString().toBigDecimal()
 
-    fun JsonMessage.antallBarn() = this[ANTALL_BARN].asText().toDouble().toInt()
+    fun JsonMessage.antallBarn() = this[ANTALL_BARN].asString().toDouble().toInt()
 
     fun JsonMessage.beregningsdato() = this[BEREGNINGSDATO].asLocalDate()
 
@@ -31,7 +31,7 @@ object FaktaMapper {
 
     fun JsonMessage.grunnlagBeregningsregel() =
         when (this.harVerdi("$GRUNNLAG_RESULTAT.${SatsBehovløser.GRUNNLAG_BEREGNINGSREGEL}")) {
-            true -> this[GRUNNLAG_RESULTAT][SatsBehovløser.GRUNNLAG_BEREGNINGSREGEL].asText()
+            true -> this[GRUNNLAG_RESULTAT][SatsBehovløser.GRUNNLAG_BEREGNINGSREGEL].asString()
             false -> null
         }
 
